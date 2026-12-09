@@ -4,8 +4,31 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Хайруллаев Анваржон — портфолио</title>
-    <meta name="description" content="IT-администратор: серверы, сети, СКС, видеонаблюдение." />
+    <meta name="description" content="Хайруллаев Анваржон, IT-администратор в Ташкенте: настройка серверов и сетей, монтаж СКС и видеонаблюдения, обслуживание компьютеров, создание сайтов." />
     <meta name="theme-color" content="#050506" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="anvarjon@portfolio" />
+    <meta property="og:title" content="Хайруллаев Анваржон — IT-администратор" />
+    <meta property="og:description" content="Серверы, сети, СКС, видеонаблюдение и сайты для офиса и бизнеса. Ташкент." />
+    <meta property="og:image" content="img/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale:alternate" content="uz_UZ" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Хайруллаев Анваржон",
+        "alternateName": "Anvarjon Khayrullayev",
+        "jobTitle": "IT-администратор",
+        "address": { "@type": "PostalAddress", "addressLocality": "Tashkent", "addressCountry": "UZ" },
+        "knowsAbout": ["Серверы", "Сети и Wi-Fi", "СКС", "Видеонаблюдение", "Active Directory", "Linux", "Создание сайтов"],
+        "sameAs": ["https://github.com/Khayrullayev03"]
+      }
+    </script>
     <link rel="icon" href="img/logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,7 +38,6 @@
     />
     <link rel="stylesheet" href="css/style.css" />
     <script>
-      // Включает анимации, когда работает JavaScript; восстанавливает выбранную тему.
       document.documentElement.classList.add("js");
       try {
         if (localStorage.getItem("scheme") === "light") document.documentElement.dataset.scheme = "light";
@@ -65,15 +87,25 @@
     </header>
 
     <main id="main" tabindex="-1">
-      <!-- Главная: только логотип с эффектом глитча на фоне алой луны -->
-      <section class="page page-home" data-page="home" data-i18n-aria="nav.home">
+      <section class="page page-home" data-page="home" aria-labelledby="home-title">
         <div class="ascii home-logo" data-home-logo role="img" data-i18n-aria="home.logo">
           <pre class="ascii-silver"></pre>
           <pre class="ascii-red"></pre>
         </div>
+        <div class="hero">
+          <h1 class="hero-name" id="home-title" data-name>Хайруллаев Анваржон</h1>
+          <p class="hero-role">
+            <span class="ps1">&gt;</span> <span data-role>IT-администратор</span>
+            <span class="dim">·</span> <span data-i18n="hero.tagline">серверы, сети, СКС, видеонаблюдение, сайты</span>
+            <span class="dim">·</span> <span data-i18n="hero.city">Ташкент</span>
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact" data-i18n="hero.contact">связаться</a>
+            <a class="btn" href="#services" data-i18n="hero.services">услуги</a>
+          </div>
+        </div>
       </section>
 
-      <!-- 01. Услуги: у каждой — анимированная картинка; монтаж СКС — 3D-схема офиса с камерами -->
       <section class="page" data-page="services" aria-labelledby="services-title" hidden>
         <div class="container container-wide">
           <div class="page-head">
@@ -85,7 +117,6 @@
           </div>
           <div class="services" data-services></div>
 
-          <!-- Схема офиса: скрипт переносит её внутрь услуги «Монтаж СКС и видеонаблюдения» -->
           <div class="office-block" data-office>
             <div class="term office-map" data-office-frame>
               <div class="term-bar">
@@ -119,7 +150,6 @@
         </div>
       </section>
 
-      <!-- 02. О себе: кто я, навыки (плитки с анимированными значками), опыт и сертификаты -->
       <section class="page" data-page="about" aria-labelledby="about-title" hidden>
         <div class="container">
           <div class="page-head">
@@ -140,7 +170,6 @@
             </div>
           </div>
 
-          <!-- Навыки из резюме по уровням (список — в js/data.js, skillLevels) -->
           <h3 class="sub-title" data-reveal><span class="ps1">$</span> cat ~/skills.txt <span class="dim">#</span> <span data-i18n="skills.title">навыки</span></h3>
           <div class="term levels" data-reveal>
             <div class="term-bar" aria-hidden="true"><span>~/skills.txt</span><span data-skill-count></span></div>
@@ -167,7 +196,6 @@
         </div>
       </section>
 
-      <!-- 03. Инфо: анимированная карта мира с IP и координатами посетителя, терминал -->
       <section class="page" data-page="info" aria-labelledby="info-title" hidden>
         <div class="container container-wide">
           <div class="page-head">
@@ -218,7 +246,6 @@
         </div>
       </section>
 
-      <!-- 04. Контакты -->
       <section class="page" data-page="contact" aria-labelledby="contact-title" hidden>
         <div class="container">
           <div class="page-head">
@@ -242,19 +269,20 @@
 
     <div class="toast" data-toast role="status" aria-live="polite"></div>
 
-    <script src="js/i18n.js"></script>
-    <script src="js/data.js"></script>
-    <script src="js/ascii-logo.js"></script>
-    <script src="js/fx.js"></script>
-    <script src="js/sound.js"></script>
-    <script src="js/background.js"></script>
-    <script src="js/scenes.js"></script>
-    <script src="js/icons.js"></script>
-    <script src="js/main.js"></script>
-    <script src="js/office.js"></script>
-    <script src="js/worldmap.js"></script>
-    <script src="js/geo.js"></script>
-    <script src="js/info.js"></script>
-    <script src="js/terminal.js"></script>
+    <script defer src="js/boot.js"></script>
+    <script defer src="js/i18n.js"></script>
+    <script defer src="js/data.js"></script>
+    <script defer src="js/ascii-logo.js"></script>
+    <script defer src="js/fx.js"></script>
+    <script defer src="js/sound.js"></script>
+    <script defer src="js/background.js"></script>
+    <script defer src="js/scenes.js"></script>
+    <script defer src="js/icons.js"></script>
+    <script defer src="js/main.js"></script>
+    <script defer src="js/office.js"></script>
+    <script defer src="js/worldmap.js"></script>
+    <script defer src="js/geo.js"></script>
+    <script defer src="js/info.js"></script>
+    <script defer src="js/terminal.js"></script>
   </body>
 </html>
