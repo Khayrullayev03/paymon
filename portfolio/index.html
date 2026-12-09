@@ -6,8 +6,6 @@
     <title>Хайруллаев Анваржон — портфолио</title>
     <meta name="description" content="Хайруллаев Анваржон, IT-администратор в Ташкенте: настройка серверов и сетей, монтаж СКС и видеонаблюдения, обслуживание компьютеров, создание сайтов." />
     <meta name="theme-color" content="#050506" />
-    <!-- Превью ссылки в Telegram, WhatsApp, соцсетях. После публикации сайта замените img/og.jpg
-         на полный адрес (https://ваш-домен/img/og.jpg): мессенджеры не понимают относительные пути. -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="anvarjon@portfolio" />
     <meta property="og:title" content="Хайруллаев Анваржон — IT-администратор" />
@@ -40,7 +38,6 @@
     />
     <link rel="stylesheet" href="css/style.css" />
     <script>
-      // Включает анимации, когда работает JavaScript; восстанавливает выбранную тему.
       document.documentElement.classList.add("js");
       try {
         if (localStorage.getItem("scheme") === "light") document.documentElement.dataset.scheme = "light";
@@ -90,8 +87,6 @@
     </header>
 
     <main id="main" tabindex="-1">
-      <!-- Главная: логотип с эффектом глитча на фоне алой луны, под ним — кто я и кнопка связи.
-           Текст написан прямо в HTML, чтобы его видели поисковики и превью ссылок даже без JavaScript. -->
       <section class="page page-home" data-page="home" aria-labelledby="home-title">
         <div class="ascii home-logo" data-home-logo role="img" data-i18n-aria="home.logo">
           <pre class="ascii-silver"></pre>
@@ -111,7 +106,6 @@
         </div>
       </section>
 
-      <!-- 01. Услуги: у каждой — анимированная картинка; монтаж СКС — 3D-схема офиса с камерами -->
       <section class="page" data-page="services" aria-labelledby="services-title" hidden>
         <div class="container container-wide">
           <div class="page-head">
@@ -123,7 +117,6 @@
           </div>
           <div class="services" data-services></div>
 
-          <!-- Схема офиса: скрипт переносит её внутрь услуги «Монтаж СКС и видеонаблюдения» -->
           <div class="office-block" data-office>
             <div class="term office-map" data-office-frame>
               <div class="term-bar">
@@ -157,7 +150,6 @@
         </div>
       </section>
 
-      <!-- 02. О себе: кто я, навыки (плитки с анимированными значками), опыт и сертификаты -->
       <section class="page" data-page="about" aria-labelledby="about-title" hidden>
         <div class="container">
           <div class="page-head">
@@ -178,7 +170,6 @@
             </div>
           </div>
 
-          <!-- Навыки из резюме по уровням (список — в js/data.js, skillLevels) -->
           <h3 class="sub-title" data-reveal><span class="ps1">$</span> cat ~/skills.txt <span class="dim">#</span> <span data-i18n="skills.title">навыки</span></h3>
           <div class="term levels" data-reveal>
             <div class="term-bar" aria-hidden="true"><span>~/skills.txt</span><span data-skill-count></span></div>
@@ -205,7 +196,6 @@
         </div>
       </section>
 
-      <!-- 03. Инфо: анимированная карта мира с IP и координатами посетителя, терминал -->
       <section class="page" data-page="info" aria-labelledby="info-title" hidden>
         <div class="container container-wide">
           <div class="page-head">
@@ -256,7 +246,6 @@
         </div>
       </section>
 
-      <!-- 04. Контакты -->
       <section class="page" data-page="contact" aria-labelledby="contact-title" hidden>
         <div class="container">
           <div class="page-head">
@@ -280,8 +269,6 @@
 
     <div class="toast" data-toast role="status" aria-live="polite"></div>
 
-    <!-- Порядок важен: каждый файл пользуется тем, что объявили файлы выше.
-         boot.js — первым: если что-то не загрузилось, он пишет в консоль, чего не хватает. -->
     <script defer src="js/boot.js"></script>
     <script defer src="js/i18n.js"></script>
     <script defer src="js/data.js"></script>
