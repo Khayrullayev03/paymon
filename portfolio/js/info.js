@@ -10,7 +10,8 @@
   const factsRoot = page && page.querySelector("[data-geo-facts]");
   const statusEl = page && page.querySelector("[data-geo-status]");
   const MAP = window.WORLD_MAP_LARGE;
-  if (!page || !pre || !factsRoot || !MAP || !window.GEO || !window.SCENES || !window.I18N) return;
+  if (!page || !pre || !factsRoot) return; // страницы «Инфо» нет в разметке — модуль не нужен
+  if (!window.need("info.js", "WORLD_MAP_LARGE", "GEO", "SCENES", "I18N")) return;
 
   const I18N = window.I18N;
   const { t } = I18N;

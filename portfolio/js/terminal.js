@@ -7,7 +7,8 @@
   const data = window.PORTFOLIO;
   const I18N = window.I18N;
   const APP = window.APP;
-  if (!rootEl || !data || !I18N || !APP) return;
+  if (!rootEl) return; // терминала нет в разметке — модуль не нужен
+  if (!window.need("terminal.js", "PORTFOLIO", "I18N", "APP")) return;
 
   const { t, pick: L } = I18N;
   const SOUND = window.SOUND || { key() {}, tick() {}, beep() {}, set() {}, enabled: false };

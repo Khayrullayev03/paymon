@@ -6,7 +6,7 @@
   "use strict";
 
   const S = window.SCENES;
-  if (!S || !S.makeGrid) return;
+  if (!window.need("icons.js", "SCENES")) return;
   const { makeGrid, hash, blink, clamp } = S;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

@@ -593,9 +593,24 @@ main {
   .brand-text {
     display: none;
   }
+  /* Все пять пунктов меню помещаются в строку: без скобок и прокрутки вбок, «контакты» всегда видны */
+  .nav {
+    display: grid;
+    grid-template-columns: repeat(5, auto);
+    justify-content: space-between;
+    gap: 0;
+    margin-left: -4px;
+    margin-right: -4px;
+    overflow: visible;
+  }
   .nav a {
-    padding: 5px 6px;
-    font-size: 13px;
+    padding: 6px 4px;
+    font-size: 12.5px;
+    text-align: center;
+  }
+  .nav a::before,
+  .nav a::after {
+    content: none;
   }
 }
 
@@ -668,13 +683,15 @@ main {
 .page-home {
   display: grid;
   place-items: center;
+  align-content: center;
+  gap: 18px;
   min-height: calc(100svh - var(--header-h) - 64px);
   padding: 24px 16px;
   background: radial-gradient(circle at 50% 50%, var(--logo-halo) 0, var(--logo-halo-2) 24%, transparent 42%);
 }
 
 .home-logo {
-  width: min(640px, 86vw, 68svh);
+  width: min(560px, 80vw, 52svh);
   cursor: pointer;
   filter: drop-shadow(0 0 40px rgba(0, 0, 0, 0.85));
   animation: flicker 5s steps(1) infinite;
@@ -702,6 +719,95 @@ main {
 
 .home-logo .ascii-red {
   text-shadow: 0 0 14px var(--accent-glow);
+}
+
+/* Под логотипом: имя, профессия и кнопки — первое, что видит клиент */
+.hero {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  max-width: 760px;
+  text-align: center;
+}
+
+.hero-name {
+  margin: 0;
+  color: var(--bright);
+  font-size: clamp(22px, 4.2vw, 36px);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-shadow: 0 0 18px var(--accent-glow);
+}
+
+.hero-role {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(13px, 1.8vw, 15px);
+  line-height: 1.6;
+}
+
+.hero-role [data-role] {
+  color: var(--bright);
+  font-weight: 700;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.btn {
+  display: inline-block;
+  min-height: 44px;
+  padding: 11px 20px;
+  border: 1px solid var(--line-strong);
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--bright);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.btn::before {
+  content: "[ ";
+  color: var(--line-strong);
+}
+
+.btn::after {
+  content: " ]";
+  color: var(--line-strong);
+}
+
+.btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn-primary::before,
+.btn-primary::after {
+  color: inherit;
+}
+
+.btn-primary:hover {
+  background: transparent;
+  color: var(--accent);
 }
 
 /* Появление блоков при открытии страницы */
@@ -1876,4 +1982,10 @@ main {
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
   }
+}
+
+/* Светлая тема: вторая кнопка на главной — светлая подложка вместо тёмной */
+[data-scheme="light"] .btn:not(.btn-primary) {
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--bright);
 }

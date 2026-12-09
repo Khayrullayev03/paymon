@@ -5,7 +5,7 @@
   "use strict";
 
   const data = window.PORTFOLIO;
-  if (!data || !window.FX || !window.I18N) return;
+  if (!window.need("main.js", "PORTFOLIO", "FX", "I18N")) return;
 
   const { profile, contacts = [], skills = [], experience = [], certs = [] } = data;
   const { scramble, createAsciiArt, animate, easeInOut, randomFrom, GLYPHS } = window.FX;
@@ -141,7 +141,8 @@
   function renderProfile() {
     $$("[data-handle]").forEach((n) => (n.textContent = profile.handle || "user"));
     $("[data-footer]").textContent = `© ${new Date().getFullYear()} · ${profile.handle || ""}`;
-    $("[data-role]").textContent = L(profile.role);
+    $$("[data-name]").forEach((n) => (n.textContent = L(profile.name)));
+    $$("[data-role]").forEach((n) => (n.textContent = L(profile.role)));
     $("[data-about]").textContent = L(profile.about);
   }
 

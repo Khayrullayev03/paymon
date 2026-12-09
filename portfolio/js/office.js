@@ -9,7 +9,8 @@
 
   const section = document.querySelector("[data-office]");
   const S = window.SCENES;
-  if (!section || !S || !S.makeGrid) return;
+  if (!section) return; // схемы офиса нет в разметке — модуль не нужен
+  if (!window.need("office.js", "SCENES", "I18N")) return;
 
   const { makeGrid, hash, blink, clamp } = S;
   const I18N = window.I18N;
